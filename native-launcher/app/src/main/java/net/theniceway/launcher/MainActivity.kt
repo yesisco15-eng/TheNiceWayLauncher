@@ -37,6 +37,7 @@ class MainActivity : ComponentActivity() {
 private fun NiceWayApp() {
     var page by remember { mutableStateOf("Главная") }
     var version by remember { mutableStateOf("1.20.1") }
+    var showLaunchInfo by remember { mutableStateOf(false) }
     val pages = listOf("Главная", "Моды", "Сборки", "Ресурспаки", "Шейдеры", "Скин-студия", "Серверы", "Настройки")
     MaterialTheme(
         colorScheme = darkColorScheme(
@@ -76,10 +77,19 @@ private fun NiceWayApp() {
                     }
                     Spacer(Modifier.height(14.dp))
                     when (page) {
-                        "Главная" -> HomeScreen(version, { version = it }, { page = "Сборки" })
+                        "Главная" -> HomeScreen(version, { version = it }, { page = "Сборки" }, { showLaunchInfo = true })
+                        "Моды" -> ModsScreen(version)
                         "Сборки" -> BuildsScreen(version, { version = it })
                         else -> PlaceholderScreen(page)
                     }
+        if (showLaunchInfo) {
+            AlertDialog(
+                onDismissRequest = { showLaunchInfo = false },
+                title = { Text("Игровой движок ещё не подключён") },
+                text = { Text("Кнопка запуска будет здесь. Сначала нужно встроить и проверить игровой runtime, загрузчик версий и официальный вход Microsoft. Сейчас игра ещё не запускается из этого приложения.") },
+                confirmButton = { TextButton(onClick = { showLaunchInfo = false }) { Text("ПОНЯТНО") } }
+            )
+        }
                     if (!wide) {
                         Spacer(Modifier.height(10.dp))
                         LazyColumn(
@@ -118,7 +128,7 @@ private fun NavItem(label: String, selected: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-private fun HomeScreen(version: String, onVersion: (String) -> Unit, onBuilds: () -> Unit) {
+private fun HomeScreen(version: String, onVersion: (String) -> Unit, onBuilds: () -> Unit, onPlay: () -> Unit) {
     LazyColumn(verticalArrangement = Arrangement.spacedBy(14.dp), contentPadding = PaddingValues(bottom = 12.dp)) {
         item {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -167,13 +177,14 @@ private fun HomeScreen(version: String, onVersion: (String) -> Unit, onBuilds: (
                     }
                 }
                 Spacer(Modifier.height(14.dp))
-                Button(onClick = onBuilds, modifier = Modifier.fillMaxWidth().height(54.dp),
+                Button(onClick = onPlay, modifier = Modifier.fillMaxWidth().height(54.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Leaf, contentColor = Deep),
                     shape = RoundedCornerShape(15.dp)) {
-                    Text("ОТКРЫТЬ СБОРКИ", fontWeight = FontWeight.Black, letterSpacing = 1.sp)
+                    Text("▶  ИГРАТЬ", fontWeight = FontWeight.Black, letterSpacing = 1.sp)
                 }
                 Spacer(Modifier.height(8.dp))
-                Text("Запуск игры пока не подключён — это первая версия интерфейса.", color = Color(0xFFFFD18A), fontSize = 11.sp)
+                Text("Игровой движок подключается следующим этапом.", color = Color(0xFFFFD18A), fontSize = 11.sp)
+                OutlinedButton(onClick = onBuilds, modifier = Modifier.fillMaxWidth()) { Text("ОТКРЫТЬ СБОРКИ") }
             }
         }
     }
