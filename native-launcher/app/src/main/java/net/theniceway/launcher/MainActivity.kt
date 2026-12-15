@@ -127,8 +127,7 @@ private fun HomeScreen(version: String, onVersion: (String) -> Unit, onBuilds: (
                 ) {
                     Text("ПРИВЕТ, ИГРОК!", color = Color(0xFFC8F4C3), fontSize = 12.sp, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.height(8.dp))
-                    Text("Время создать
-свой мир.", color = Cream, fontSize = 29.sp, lineHeight = 34.sp, fontWeight = FontWeight.Black)
+                    Text("Время создать\\nсвой мир.", color = Cream, fontSize = 29.sp, lineHeight = 34.sp, fontWeight = FontWeight.Black)
                     Spacer(Modifier.height(12.dp))
                     Text("The Nice Way Launcher — независимый лаунчер Minecraft Java для Android.", color = Color(0xFFD8E9D5), fontSize = 13.sp)
                 }
