@@ -80,7 +80,7 @@ private fun NiceWayApp() {
                     Spacer(Modifier.height(14.dp))
                     when (page) {
                         "Главная" -> HomeScreen(version, { version = it }, { page = "Сборки" }, {
-                            val packages = listOf("org.angelauramc.amethyst", "org.angelauramc.amethyst.debug")
+                            val packages = listOf("net.kdt.pojavlaunch", "net.kdt.pojavlaunch.debug", "org.angelauramc.amethyst", "org.angelauramc.amethyst.debug")
                             val launchIntent = packages.firstNotNullOfOrNull { packageName ->
                                 try { context.packageManager.getLaunchIntentForPackage(packageName) } catch (_: Exception) { null }
                             }
@@ -97,7 +97,7 @@ private fun NiceWayApp() {
             AlertDialog(
                 onDismissRequest = { showLaunchInfo = false },
                 title = { Text("Игровой движок не найден") },
-                text = { Text("Для запуска Minecraft Java пока используется отдельный движок Amethyst — наследник PojavLauncher. Установи Amethyst из официального проекта AngelAuraMC, открой его один раз и настрой аккаунт и версию игры. После этого кнопка ИГРАТЬ сможет открыть его. Встроенного runtime внутри The Nice Way Launcher пока нет.") },
+                text = { Text("Не найден установленный игровой движок. The Nice Way Launcher умеет открыть PojavLauncher или Amethyst, если он установлен. Сам игровой runtime пока не встроен в это приложение. Установи и настрой совместимый лаунчер отдельно, затем нажми ИГРАТЬ ещё раз.") },
                 confirmButton = { TextButton(onClick = { showLaunchInfo = false }) { Text("ПОНЯТНО") } }
             )
         }
