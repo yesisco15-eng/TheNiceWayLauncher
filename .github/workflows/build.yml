@@ -26,7 +26,7 @@ jobs:
             git clone --depth 1 https://github.com/millida/launcher-mobile.git /tmp/launcher-upstream
             rsync -a --exclude='.git' --exclude='.github' /tmp/launcher-upstream/ ./
             sed -i 's/applicationId = "net.millida.launcher"/applicationId = "net.theniceway.launcher"/' app/build.gradle.kts
-            sed -i 's/<string name="app_name">Millida<\\/string>/<string name="app_name">The Nice Way Launcher<\\/string>/' app/src/main/res/values/strings.xml
+            python3 -c 'from pathlib import Path; p=Path("app/src/main/res/values/strings.xml"); s=p.read_text(); p.write_text(s.replace("<string name=\\"app_name\\">Millida</string>", "<string name=\\"app_name\\">The Nice Way Launcher</string>"))'
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A
