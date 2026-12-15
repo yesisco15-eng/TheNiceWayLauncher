@@ -38,7 +38,7 @@ private fun NiceWayApp() {
     var page by remember { mutableStateOf("Главная") }
     var version by remember { mutableStateOf("1.20.1") }
     var showLaunchInfo by remember { mutableStateOf(false) }
-    val pages = listOf("Главная", "Моды", "Сборки", "Ресурспаки", "Шейдеры", "Скин-студия", "Серверы", "Настройки")
+    val pages = listOf("Главная", "Моды", "Мои моды", "Сборки", "Ресурспаки", "Шейдеры", "Скин-студия", "Серверы", "Настройки")
     MaterialTheme(
         colorScheme = darkColorScheme(
             primary = Leaf, onPrimary = Deep, background = Deep,
@@ -79,6 +79,8 @@ private fun NiceWayApp() {
                     when (page) {
                         "Главная" -> HomeScreen(version, { version = it }, { page = "Сборки" }, { showLaunchInfo = true })
                         "Моды" -> ModsScreen(version)
+                        "Мои моды" -> InstalledModsScreen(version)
+                        "Серверы" -> ServersScreen()
                         "Сборки" -> BuildsScreen(version, { version = it })
                         else -> PlaceholderScreen(page)
                     }
