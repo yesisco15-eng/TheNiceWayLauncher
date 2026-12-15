@@ -1,6 +1,7 @@
 package net.theniceway.launcher
 
 import android.os.Bundle
+import androidx.compose.ui.platform.LocalContext
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -35,6 +36,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun NiceWayApp() {
+    val context = LocalContext.current
     var page by remember { mutableStateOf("Главная") }
     var version by remember { mutableStateOf("1.20.1") }
     var showLaunchInfo by remember { mutableStateOf(false) }
@@ -77,7 +79,14 @@ private fun NiceWayApp() {
                     }
                     Spacer(Modifier.height(14.dp))
                     when (page) {
-                        "Главная" -> HomeScreen(version, { version = it }, { page = "Сборки" }, { showLaunchInfo = true })
+                        "Главная" -> HomeScreen(version, { version = it }, { page = "Сборки" }, {
+                            val packages = listOf("org.angelauramc.amethyst", "org.angelauramc.amethyst.debug")
+                            val launchIntent = packages.firstNotNullOfOrNull { packageName ->
+                                try { context.packageManager.getLaunchIntentForPackage(packageName) } catch (_: Exception) { null }
+                            }
+                            if (launchIntent != null) context.startActivity(launchIntent)
+                            else showLaunchInfo = true
+                        })
                         "Моды" -> ModsScreen(version)
                         "Мои моды" -> InstalledModsScreen(version)
                         "Серверы" -> ServersScreen()
@@ -87,8 +96,8 @@ private fun NiceWayApp() {
         if (showLaunchInfo) {
             AlertDialog(
                 onDismissRequest = { showLaunchInfo = false },
-                title = { Text("Игровой движок ещё не подключён") },
-                text = { Text("Кнопка запуска будет здесь. Сначала нужно встроить и проверить игровой runtime, загрузчик версий и официальный вход Microsoft. Сейчас игра ещё не запускается из этого приложения.") },
+                title = { Text("Игровой движок не найден") },
+                text = { Text("Для запуска Minecraft Java пока используется отдельный движок Amethyst — наследник PojavLauncher. Установи Amethyst из официального проекта AngelAuraMC, открой его один раз и настрой аккаунт и версию игры. После этого кнопка ИГРАТЬ сможет открыть его. Встроенного runtime внутри The Nice Way Launcher пока нет.") },
                 confirmButton = { TextButton(onClick = { showLaunchInfo = false }) { Text("ПОНЯТНО") } }
             )
         }
